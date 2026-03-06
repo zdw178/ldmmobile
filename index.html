@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>李冬梅 | 个人简历</title>
+    <meta name="description" content="李冬梅的个人求职简历 - 实习生 | 水利水电工程">
+    <style>
+        /* ==========================================================================
+           1. CSS 变量与主题色配置 (支持深浅色模式)
+           ========================================================================== */
+        :root {
+            --bg-base: #f8fafc;
+            --surface: #ffffff;
+            --surface-hover: #f1f5f9;
+            --text-strong: #0f172a;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --primary: #0284c7;      /* 水利蓝 */
+            --primary-hover: #0369a1;
+            --primary-light: #e0f2fe;
+            --secondary: #0ea5e9;
+            --border: #e2e8f0;
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-full: 9999px;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --nav-height: 60px; 
+        }
+
+        [data-theme="dark"] {
+            --bg-base: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --text-strong: #f8fafc;
+            --text-main: #cbd5e1;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-hover: #0ea5e9;
+            --primary-light: #0c4a6e;
+            --border: #334155;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+        }
+
+        /* ==========================================================================
+           2. 基础重置与排版 (Mobile First)
+           ========================================================================== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color var(--transition), color var(--transition);
+            overflow-x: hidden;
+        }
+
+        a { color: var(--primary); text-decoration: none; transition: color var(--transition); }
+        ul { list-style: none; }
+        button { font-family: inherit; border: none; background: none; cursor: pointer; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        .container { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
+
+        /* ==========================================================================
+           3. 导航栏 (Fixed Top)
+           ========================================================================== */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; height: var(--nav-height);
+            background: rgba(var(--surface-rgb), 0.9); background-color: var(--surface);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000; display: flex; align-items: center;
+        }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .nav-brand { font-weight: 800; font-size: 1.25rem; color: var(--text-strong); letter-spacing: 0.5px; }
+        .nav-brand span { color: var(--primary); }
+        .nav-actions { display: flex; gap: 0.25rem; }
+        .icon-btn {
+            width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: var(--text-main); transition: var(--transition);
+        }
+        .icon-btn:hover { background-color: var(--surface-hover); color: var(--primary); }
+
+        /* ==========================================================================
+           4. 核心布局与通用组件
+           ========================================================================== */
+        main { 
+            /* 基础顶部内边距避开导航栏 */
+            padding-top: var(--nav-height); 
+            padding-bottom: calc(4rem + env(safe-area-inset-bottom)); 
+        }
+        
+        section { margin-bottom: 2.5rem; opacity: 0; transform: translateY(15px); transition: all 0.5s ease-out; }
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        .section-title {
+            font-size: 1.35rem; font-weight: 800; color: var(--text-strong); margin-bottom: 1.25rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); margin-left: 0.5rem; }
+
+        .card {
+            background-color: var(--surface); border-radius: var(--radius-md); padding: 1.5rem;
+            border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: var(--transition);
+            margin-bottom: 1rem;
+        }
+        .card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--primary-light); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            padding: 0.875rem 1.5rem; border-radius: var(--radius-full); font-weight: 600; font-size: 1rem;
+            transition: var(--transition); width: 100%;
+        }
+        .btn-primary { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+            color: #fff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25); 
+        }
+        .btn-primary:active { transform: scale(0.98); }
+        .btn-outline { background-color: var(--surface); color: var(--text-strong); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+        .btn-outline:active { background-color: var(--surface-hover); }
+
+        .badge {
+            background-color: var(--primary-light); color: var(--primary); padding: 0.4rem 0.85rem;
+            border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(2, 132, 199, 0.08);
+            white-space: nowrap; margin-bottom: 0.5rem;
+        }
+
+        /* ==========================================================================
+           5. Hero 摘要区 (严格执行 5cm 间距要求)
+           ========================================================================== */
+        .hero { 
+            text-align: center; 
+            /* 严格指令：使头像与导航栏距离 5 厘米 */
+            padding-top: 5cm; 
+        }
+        .hero-avatar-wrap { 
+            position: relative; width: 120px; height: 120px; margin: 0 auto 1.25rem; 
+            border-radius: 50%; overflow: hidden; 
+            border: 3px solid var(--surface); box-shadow: var(--shadow-md); 
+            background-color: var(--primary-light);
+            z-index: 10;
+        }
+        .hero-avatar { 
+            width: 100%; height: 100%; 
+            object-fit: cover; 
+            object-position: top center; 
+        }
+        .hero-title { font-size: 2.25rem; font-weight: 800; color: var(--text-strong); margin-bottom: 0.25rem; }
+        .hero-subtitle { font-size: 1.05rem; color: var(--primary); font-weight: 600; margin-bottom: 1rem; }
+        .hero-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.25rem; font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+        .hero-meta span { display: flex; align-items: center; gap: 0.35rem; }
+        .badges-wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .hero-bio { font-size: 0.95rem; color: var(--text-main); margin-bottom: 2rem; text-align: left; text-justify: inter-ideograph; }
+        .contact-group { display: flex; flex-direction: column; gap: 1rem; }
+
+        /* ==========================================================================
+           6. 亮点成果区
+           ========================================================================== */
+        .hl-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px dashed var(--border); }
+        .hl-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .hl-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .hl-content h4 { font-size: 1.05rem; font-weight: 700; color: var(--text-strong); margin-bottom: 0.2rem; }
+        .hl-content p { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* ==========================================================================
+           7. 标签页 (Tabs) 与 时间线
+           ========================================================================== */
+        .tabs-nav {
+            display: flex; gap: 0.5rem; margin-bottom: 1.25rem; overflow-x: auto;
+            scrollbar-width: none; scroll-snap-type: x mandatory; padding-bottom: 0.5rem;
+        }
+        .tabs-nav::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            scroll-snap-align: start; flex-shrink: 0; background: var(--surface); border: 1px solid var(--border);
+            padding: 0.6rem 1.25rem; border-radius: var(--radius-full); font-size: 0.95rem; font-weight: 600;
+            color: var(--text-muted); transition: var(--transition);
+        }
+        .tab-btn[aria-selected="true"] { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: var(--shadow-sm); }
+        .tab-panel { display: none; animation: fadeIn 0.3s ease; }
+        .tab-panel.active { display: block; }
+
+        .timeline { padding-left: 0.5rem; }
+        .tl-item { position: relative; padding-left: 1.5rem; padding-bottom: 1.5rem; border-left: 2px solid var(--border); }
+        .tl-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+        .tl-dot { position: absolute; left: -7px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 2px solid var(--surface); }
+        .tl-header { margin-bottom: 0.5rem; }
+        .tl-title { font-size: 1.1rem; font-weight: 700; color: var(--text-strong); }
+        .tl-meta { font-size: 0.85rem; font-weight: 600; color: var(--secondary); margin-top: 0.15rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+        .tl-meta span.time { color: var(--text-muted); font-weight: normal; }
+        .tl-body ul { padding-left: 1.25rem; list-style-type: disc; color: var(--text-main); font-size: 0.95rem; }
+        .tl-body li { margin-bottom: 0.4rem; }
+        .tl-body li::marker { color: var(--primary); }
+
+        /* ==========================================================================
+           8. 技能矩阵与教育
+           ========================================================================== */
+        .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        .skill-group { margin-bottom: 1.25rem; }
+        .skill-group:last-child { margin-bottom: 0; }
+        .skill-title { font-size: 0.95rem; font-weight: 700; color: var(--text-strong); margin-bottom: 0.5rem; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .skill-tag { background: var(--bg-base); border: 1px solid var(--border); padding: 0.3rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--text-main); }
+        
+        .edu-school { font-size: 1.1rem; font-weight: 800; color: var(--text-strong); }
+        .edu-major { color: var(--primary); font-weight: 600; margin-top: 0.25rem; display: block; font-size: 0.95rem;}
+        .edu-meta { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+        /* ==========================================================================
+           9. 辅助交互 (FAB & Footer)
+           ========================================================================== */
+        .fab {
+            position: fixed; bottom: 2rem; right: 1.5rem; width: 48px; height: 48px;
+            border-radius: 50%; background: var(--surface); color: var(--text-main); display: flex; align-items: center; justify-content: center;
+            box-shadow: var(--shadow-lg); border: 1px solid var(--border); z-index: 99; transition: var(--transition);
+            opacity: 0; pointer-events: none; transform: translateY(20px);
+        }
+        .fab.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        .fab:hover { background: var(--primary); color: #fff; }
+
+        footer { text-align: center; padding: 2rem 0; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } section { opacity: 1; transform: none; } }
+
+        /* ==========================================================================
+           10. 响应式布局 (Tablet & Desktop)
+           ========================================================================== */
+        @media (min-width: 768px) {
+            /* 桌面端调整布局，保留5cm物理距离特性 */
+            .hero { text-align: left; display: grid; grid-template-columns: 140px 1fr; gap: 2.5rem; align-items: start; }
+            .hero-avatar-wrap { width: 140px; height: 140px; margin: 0; }
+            .hero-meta { justify-content: flex-start; }
+            .badges-wrap { justify-content: flex-start; }
+            .contact-group { flex-direction: row; width: auto; }
+            .btn { width: auto; }
+            .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+            .tl-meta { flex-direction: row; justify-content: flex-start; gap: 1.5rem; }
+        }
+
+        /* ==========================================================================
+           11. 打印样式优化 (PDF导出)
+           ========================================================================== */
+        @media print {
+            :root { --bg-base: #fff; --surface: #fff; --text-strong: #000; --text-main: #333; --text-muted: #555; --border: #ccc; }
+            body { font-size: 11pt; background: white; color: black; padding: 0; }
+            nav, .fab, .btn-outline { display: none !important; }
+            main { padding: 0 !important; margin: 0; }
+            section { margin-bottom: 1.5rem; page-break-inside: avoid; opacity: 1 !important; transform: none !important; }
+            /* 打印时移除用于防遮挡的5cm距离，确保纸面利用率 */
+            .hero { padding-top: 0 !important; grid-template-columns: 100px 1fr; border-bottom: 2px solid #000; padding-bottom: 1rem; gap: 1.5rem; text-align: left; display: grid;}
+            .hero-avatar-wrap { width: 100px; height: 100px; }
+            .hero-avatar { border: none; box-shadow: none; }
+            .hero-bio { font-size: 10pt; margin-bottom: 0.5rem; }
+            .btn-primary { background: transparent; color: black; border: 1px solid black; box-shadow: none; padding: 0.25rem 0.5rem; }
+            .tab-nav { display: none; }
+            .tab-panel { display: block !important; }
+            .card { box-shadow: none; border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; page-break-inside: avoid; }
+            .badge { border: 1px solid #333; color: black; background: transparent; padding: 0.2rem 0.5rem; }
+            .tl-dot { border-color: #000; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+    <svg style="display: none;" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></symbol>
+        <symbol id="icon-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></symbol>
+        <symbol id="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10M5 4h14v5a7 7 0 01-14 0V4z"></path></symbol>
+        <symbol id="icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></symbol>
+        <symbol id="icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></symbol>
+        <symbol id="icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></symbol>
+    </svg>
+
+    <nav>
+        <div class="container nav-inner">
+            <div class="nav-brand"><span>李</span>冬梅 CV</div>
+            <div class="nav-actions">
+                <button class="icon-btn" id="theme-btn" aria-label="切换深浅色模式" title="深浅色模式">
+                    <svg width="20" height="20"><use href="#icon-moon"></use></svg>
+                </button>
+                <button class="icon-btn" onclick="window.print()" aria-label="打印或导出PDF" title="导出 PDF">
+                    <svg width="20" height="20"><use href="#icon-print"></use></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" id="app">
+        </main>
+
+    <footer class="container">
+        <p>&copy; <span id="current-year"></span> 李冬梅. All rights reserved.</p>
+    </footer>
+
+    <button class="fab" id="back-top" aria-label="返回顶部">
+        <svg width="24" height="24"><use href="#icon-up"></use></svg>
+    </button>
+
+    <script>
+        /**
+         * 简历数据配置 (Data Source)
+         */
+        const resume = {
+            name: "李冬梅",
+            title: "求职意向：实习生 | 水利水电工程",
+            avatar: "李冬梅.png", 
+            bio: "珍珠生（受新华爱心教育基金会资助），具备坚韧、感恩与积极回馈社会的特质。性格开朗，待人热情，责任心与敬业精神极强，能承担高负荷工作压力。擅长项目统筹、跨部门沟通协调，并具备良好的活动落地执行与文案输出能力。心态积极，勇于直面挑战，拥有较高的新市场开拓潜力。",
+            contact: {
+                phone: "15391450282",
+                emailParts: ["2372570698", "qq.com"], // 基础防爬虫拼接
+                location: "重庆市江津区",
+                age: "20岁"
+            },
+            skillsTags: ["项目统筹与执行", "跨部门协作", "活动策划统筹", "新市场开拓潜力"],
+            highlights: [
+                { icon: "#icon-trophy", title: "全国创业大赛冠军", desc: "在全国珍珠创业大赛中展现出色项目统筹与协作能力，团队项目荣获“创业启航计划第一名”。" },
+                { icon: "#icon-users", title: "千人级规模覆盖", desc: "参与校级晨读计划与学风建设月，协调多方资源，实现单场校级活动覆盖超 1000 人。" },
+                { icon: "#icon-star", title: "95% 活动满意度", desc: "从 0 到 1 策划主导本中心 40 人规模趣味运动会，全流程统筹闭环，最终满意度达 95%。" }
+            ],
+            experienceTabs: ["校园经验", "社会实践", "荣誉奖项"],
+            experiences: {
+                "校园经验": [
+                    {
+                        title: "活动总策划 / 核心干事",
+                        company: "学校信息中心",
+                        time: "2025.09 - 至今",
+                        desc: [
+                            "深度参与 20+ 次中心集体工作，积累丰富的组织协调经验。",
+                            "主导策划信息中心趣味运动会，完成“意见收集 - 方案设计 - 物资采买 - 人员调配”全流程闭环统筹。",
+                            "成功保障 40 人集体活动的高质量落地，有效提升团队凝聚力，活动满意度达 95%。"
+                        ]
+                    },
+                    {
+                        title: "班级生活委员",
+                        company: "重庆交通大学",
+                        time: "2025.09 - 至今",
+                        desc: [
+                            "主动发起并牵头组织班级迎新破冰会与元旦晚会，独立负责策划方案及宣传 PPT 制作。",
+                            "高效完成场地与后勤协调全项事务，保障晚会圆满成功，在班级内产生良好的长尾效应。"
+                        ]
+                    },
+                    {
+                        title: "委员会干事",
+                        company: "学生自我管理委员会",
+                        time: "2025.09 - 至今",
+                        desc: [
+                            "积极与干事团队团结协作，推进学校晨读计划和学风建设月等大型校级活动。",
+                            "具备出色的临场应变与跨部门协作能力，保障单场覆盖超 1000 人的大型活动平稳运行。"
+                        ]
+                    }
+                ],
+                "社会实践": [
+                    {
+                        title: "营员 / 核心志愿者",
+                        company: "新华爱心教育基金会",
+                        time: "持续参与",
+                        desc: [
+                            "积极参加各类社会实践，包括“珍珠生冬令营”及多项公益志愿服务活动。",
+                            "在基层实践中深刻锻炼了吃苦耐劳精神、人际交往能力与解决复杂问题的实践能力。"
+                        ]
+                    }
+                ],
+                "荣誉奖项": [
+                    {
+                        title: "创业启航计划第一名",
+                        company: "全国珍珠创业大赛",
+                        time: "大学期间",
+                        desc: ["作为团队核心，展现卓越的项目统筹与团队协作能力，助力项目在全国竞争中拔得头筹。"]
+                    },
+                    {
+                        title: "云南省优秀班干部",
+                        company: "省级荣誉",
+                        time: "高中期间",
+                        desc: ["积极参与班风建设，有效管理班集体，具备优秀的同理心与班级管理能力。"]
+                    }
+                ]
+            },
+            skillsMatrix: [
+                { cat: "综合软实力", items: ["活动策划与推广", "抗压与执行力", "跨部门团队协作", "客户沟通应变"] },
+                { cat: "办公与效率工具", items: ["Office / WPS", "多种AI辅助工具", "剪映专业版", "文案撰写"] }
+            ],
+            education: {
+                school: "重庆交通大学",
+                major: "水利水电工程（本科一年级）",
+                time: "2025.09 - 至今",
+                desc: "在工科逻辑基础上，兼具出色的项目策划统筹与文案输出复合能力。"
+            }
+        };
+
+        const $ = id => document.getElementById(id);
+        const getEmail = () => resume.contact.emailParts.join('@');
+
+        /** 渲染 Hero 摘要区 */
+        function renderHero() {
+            return `
+                <section class="hero observer-item" id="hero-section">
+                    <div class="hero-avatar-wrap">
+                        <img src="${resume.avatar}" alt="${resume.name}的头像" class="hero-avatar" loading="lazy" onerror="this.style.display='none'; this.parentElement.style.background='var(--primary-light)';">
+                    </div>
+                    <div>
+                        <h1 class="hero-title">${resume.name}</h1>
+                        <div class="hero-subtitle">${resume.title}</div>
+                        <div class="hero-meta">
+                            <span><svg width="16" height="16"><use href="#icon-user"></use></svg>${resume.contact.age}</span>
+                            <span><svg width="16" height="16"><use href="#icon-map-pin"></use></svg>${resume.contact.location}</span>
+                        </div>
+                        <div class="badges-wrap">
+                            ${resume.skillsTags.map(t => `<span class="badge">${t}</span>`).join('')}
+                        </div>
+                        <p class="hero-bio">${resume.bio}</p>
+                        <div class="contact-group">
+                            <a href="tel:${resume.contact.phone}" class="btn btn-primary">
+                                <svg width="20" height="20"><use href="#icon-phone"></use></svg> 拨打电话
+                            </a>
+                            <button onclick="copyEmail()" class="btn btn-outline">
+                                <svg width="20" height="20"><use href="#icon-mail"></use></svg> 复制邮箱
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        /** 渲染亮点成果区 */
+        function renderHighlights() {
+            return `
+                <section class="observer-item">
+                    <h2 class="section-title">核心亮点</h2>
+                    <div class="card">
+                        ${resume.highlights.map(hl => `
+                            <div class="hl-item">
+                                <div class="hl-icon"><svg width="24" height="24"><use href="${hl.icon}"></use></svg></div>
+                                <div class="hl-content">
+                                    <h4>${hl.title}</h4>
+                                    <p>${hl.desc}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+        }
+
+        /** 渲染多标签页 (经历与实践) */
+        function renderExperience() {
+            const navHtml = resume.experienceTabs.map((tab, i) => `
+                <button class="tab-btn" role="tab" aria-selected="${i === 0}" aria-controls="panel-${i}" id="tab-${i}">
+                    ${tab}
+                </button>
+            `).join('');
+
+            const contentHtml = resume.experienceTabs.map((tab, i) => {
+                const items = resume.experiences[tab];
+                if(!items) return '';
+                const innerHtml = `<div class="card timeline">` + items.map(item => `
+                    <div class="tl-item">
+                        <div class="tl-dot"></div>
+                        <div class="tl-header">
+                            <div class="tl-title">${item.title}</div>
+                            <div class="tl-meta">
+                                <span>${item.company}</span>
+                                <span class="time">${item.time}</span>
+                            </div>
+                        </div>
+                        <div class="tl-body">
+                            <ul>${item.desc.map(d => `<li>${d}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                `).join('') + `</div>`;
+
+                return `<div class="tab-panel ${i === 0 ? 'active' : ''}" role="tabpanel" id="panel-${i}" aria-labelledby="tab-${i}">
+                    ${innerHtml}
+                </div>`;
+            }).join('');
+
+            return `
+                <section class="observer-item">
+                    <h2 class="section-title">经历与实践</h2>
+                    <div class="tabs-nav" role="tablist" aria-label="经历模块切换">
+                        ${navHtml}
+                    </div>
+                    <div class="tabs-content">
+                        ${contentHtml}
+                    </div>
+                </section>
+            `;
+        }
+
+        /** 渲染技能与教育 */
+        function renderSkillsAndEdu() {
+            return `
+                <section class="observer-item">
+                    <h2 class="section-title">技能与教育</h2>
+                    <div class="grid-2">
+                        <div class="card">
+                            ${resume.skillsMatrix.map(sk => `
+                                <div class="skill-group">
+                                    <div class="skill-title">${sk.cat}</div>
+                                    <div class="skill-tags">
+                                        ${sk.items.map(item => `<span class="skill-tag">${item}</span>`).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+                            <div class="edu-school">${resume.education.school}</div>
+                            <span class="edu-major">${resume.education.major}</span>
+                            <div class="edu-meta">${resume.education.time}</div>
+                            <div class="edu-meta" style="margin-top:0.75rem; border-top: 1px dashed var(--border); padding-top:0.75rem; color: var(--text-main);">
+                                ${resume.education.desc}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // ==========================================================================
+        // 交互逻辑绑定
+        // ==========================================================================
+
+        /** 防爬虫邮箱复制 */
+        window.copyEmail = function() {
+            const email = getEmail();
+            if(navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(email).then(() => alert("邮箱已成功复制: " + email)).catch(() => prompt("请手动复制:", email));
+            } else {
+                prompt("请手动复制邮箱:", email);
+            }
+        };
+
+        /** Tabs 键盘辅助与点击切换 */
+        function initTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('aria-controls');
+                    tabBtns.forEach(b => b.setAttribute('aria-selected', 'false'));
+                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                    btn.setAttribute('aria-selected', 'true');
+                    $(targetId).classList.add('active');
+                });
+                
+                btn.addEventListener('keydown', (e) => {
+                    let nextBtn = null;
+                    if(e.key === 'ArrowRight') nextBtn = btn.nextElementSibling;
+                    if(e.key === 'ArrowLeft') nextBtn = btn.previousElementSibling;
+                    if(nextBtn) { nextBtn.focus(); nextBtn.click(); }
+                });
+            });
+        }
+
+        /** 深浅色主题自适应与切换 */
+        function initTheme() {
+            const themeBtn = $('theme-btn');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const savedTheme = localStorage.getItem('theme');
+            
+            const applyTheme = (isDark) => {
+                if(isDark) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    themeBtn.innerHTML = '<svg width="20" height="20"><use href="#icon-sun"></use></svg>';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                    themeBtn.innerHTML = '<svg width="20" height="20"><use href="#icon-moon"></use></svg>';
+                    localStorage.setItem('theme', 'light');
+                }
+            };
+
+            if(savedTheme === 'dark' || (!savedTheme && prefersDark)) applyTheme(true);
+
+            themeBtn.addEventListener('click', () => {
+                applyTheme(!document.documentElement.hasAttribute('data-theme'));
+            });
+        }
+
+        /** 滚动监听 (返回顶部按钮 & 滚动渐显) */
+        function initScrollFeatures() {
+            const fab = $('back-top');
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 300) fab.classList.add('show');
+                else fab.classList.remove('show');
+            }, { passive: true });
+
+            fab.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                
+                document.querySelectorAll('.observer-item').forEach(sec => observer.observe(sec));
+            } else {
+                document.querySelectorAll('.observer-item').forEach(sec => sec.classList.add('visible'));
+            }
+        }
+
+        /** DOM就绪后渲染 */
+        document.addEventListener("DOMContentLoaded", () => {
+            $('app').innerHTML = renderHero() + renderHighlights() + renderExperience() + renderSkillsAndEdu();
+            $('current-year').textContent = new Date().getFullYear();
+            
+            initTabs();
+            initTheme();
+            initScrollFeatures();
+        });
+    </script>
+</body>
+</html>
